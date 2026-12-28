@@ -1,0 +1,102 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Plus+Jakarta+Sans:ital,wght@0,400;0,600;1,400&display=swap');
+
+:root {
+  --terracotta: #C8553D;
+  --marigold: #F2A541;
+  --marigold-glow: rgba(242, 165, 65, 0.42);
+  --sage: #588157;
+  --almond: #F7F1E5;
+  --pure-white: #FFFFFF;
+}
+
+/* Warm indoor Christmas hearth & evergreen ambient tint */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at top left, rgba(200, 85, 61, 0.22), transparent 55%),
+              radial-gradient(circle at bottom right, rgba(88, 129, 87, 0.24), transparent 55%),
+              rgba(20, 17, 15, 0.72);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Indoor Twinkling Christmas Fairy Lights & Warm Dust Motes */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  background-image:
+    radial-gradient(3px 3px at 60px 90px, rgba(242, 165, 65, 0.85), transparent),
+    radial-gradient(5px 5px at 180px 220px, rgba(247, 241, 229, 0.55), transparent),
+    radial-gradient(2.5px 2.5px at 310px 120px, rgba(200, 85, 61, 0.75), transparent),
+    radial-gradient(4px 4px at 120px 340px, rgba(242, 165, 65, 0.65), transparent),
+    radial-gradient(3px 3px at 260px 380px, rgba(88, 129, 87, 0.65), transparent),
+    radial-gradient(2px 2px at 390px 260px, rgba(247, 241, 229, 0.8), transparent);
+  background-size: 440px 440px;
+  animation: indoorDrift 24s linear infinite, fairyTwinkle 3.2s ease-in-out infinite alternate;
+}
+
+@keyframes indoorDrift {
+  0% {
+    background-position: 0px 0px, 0px 0px, 0px 0px, 0px 0px, 0px 0px, 0px 0px;
+  }
+  100% {
+    background-position: 35px -440px, -25px -440px, 40px -440px, -30px -440px, 20px -440px, -15px -440px;
+  }
+}
+
+@keyframes fairyTwinkle {
+  0% { opacity: 0.4; }
+  100% { opacity: 0.95; }
+}
+
+/* Old-Money Cozy Outer Card */
+#c {
+  max-width: 620px;
+  margin: 10px auto;
+  padding: 10px;
+  border-radius: 14px;
+  border: 2px solid var(--marigold);
+  box-shadow: 0 0 24px var(--marigold-glow), 0 14px 45px rgba(0, 0, 0, 0.88);
+  background: linear-gradient(145deg, rgba(200, 85, 61, 0.24), rgba(88, 129, 87, 0.24));
+  position: relative;
+  z-index: 1;
+}
+
+/* Inner Frosted Glass Panel */
+#p {
+  background: rgba(24, 20, 18, 0.85);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(247, 241, 229, 0.3);
+  border-radius: 8px;
+  padding: 24px 20px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  color: var(--pure-white);
+  line-height: 1.75;
+  font-size: 15px;
+}
+
+/* Pure White Story & Dialogue */
+#p p {
+  color: var(--pure-white);
+  margin: 0 0 14px 0;
+}
+
+#p p:last-child {
+  margin-bottom: 0;
+}
+
+#p em, #p i {
+  color: rgba(247, 241, 229, 0.92);
+  font-style: italic;
+}
+
+#p strong, #p b {
+  color: var(--pure-white);
+  font-weight: 600;
+  text-shadow: 0 0 8px rgba(242, 165, 65, 0.35);
+}
