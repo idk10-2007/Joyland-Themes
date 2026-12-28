@@ -3,25 +3,25 @@
 :root {
   --terracotta: #C8553D;
   --marigold: #F2A541;
-  --marigold-glow: rgba(242, 165, 65, 0.42);
+  --marigold-glow: rgba(242, 165, 65, 0.40);
   --sage: #588157;
   --almond: #F7F1E5;
   --pure-white: #FFFFFF;
 }
 
-/* Warm indoor Christmas hearth & evergreen ambient tint */
+/* Warm Old-Money Christmas Vignette (Sage pine + Terracotta fireplace glow) */
 body::before {
   content: "";
   position: fixed;
   inset: 0;
-  background: radial-gradient(circle at top left, rgba(200, 85, 61, 0.22), transparent 55%),
-              radial-gradient(circle at bottom right, rgba(88, 129, 87, 0.24), transparent 55%),
-              rgba(20, 17, 15, 0.72);
+  background: radial-gradient(circle at top left, rgba(88, 129, 87, 0.22), transparent 55%),
+              radial-gradient(circle at bottom right, rgba(200, 85, 61, 0.22), transparent 55%),
+              rgba(20, 16, 14, 0.72);
   pointer-events: none;
   z-index: 0;
 }
 
-/* Indoor Twinkling Christmas Fairy Lights & Warm Dust Motes */
+/* Indoor Christmas Fairy Lights & Warm Hearth Dust Motes */
 body::after {
   content: "";
   position: fixed;
@@ -29,49 +29,49 @@ body::after {
   pointer-events: none;
   z-index: 9999;
   background-image:
-    radial-gradient(3px 3px at 60px 90px, rgba(242, 165, 65, 0.85), transparent),
-    radial-gradient(5px 5px at 180px 220px, rgba(247, 241, 229, 0.55), transparent),
-    radial-gradient(2.5px 2.5px at 310px 120px, rgba(200, 85, 61, 0.75), transparent),
-    radial-gradient(4px 4px at 120px 340px, rgba(242, 165, 65, 0.65), transparent),
-    radial-gradient(3px 3px at 260px 380px, rgba(88, 129, 87, 0.65), transparent),
-    radial-gradient(2px 2px at 390px 260px, rgba(247, 241, 229, 0.8), transparent);
+    radial-gradient(3px 3px at 60px 90px, rgba(242, 165, 65, 0.85), transparent 70%),
+    radial-gradient(4px 4px at 190px 180px, rgba(247, 241, 229, 0.70), transparent 70%),
+    radial-gradient(2.5px 2.5px at 310px 70px, rgba(200, 85, 61, 0.75), transparent 70%),
+    radial-gradient(3.5px 3.5px at 120px 310px, rgba(242, 165, 65, 0.80), transparent 70%),
+    radial-gradient(2.5px 2.5px at 280px 350px, rgba(88, 129, 87, 0.70), transparent 70%),
+    radial-gradient(3px 3px at 390px 240px, rgba(247, 241, 229, 0.75), transparent 70%);
   background-size: 440px 440px;
-  animation: indoorDrift 24s linear infinite, fairyTwinkle 3.2s ease-in-out infinite alternate;
+  animation: hearthDrift 24s ease-in-out infinite alternate, fairyTwinkle 3.2s ease-in-out infinite alternate;
 }
 
-@keyframes indoorDrift {
+@keyframes hearthDrift {
   0% {
     background-position: 0px 0px, 0px 0px, 0px 0px, 0px 0px, 0px 0px, 0px 0px;
   }
   100% {
-    background-position: 35px -440px, -25px -440px, 40px -440px, -30px -440px, 20px -440px, -15px -440px;
+    background-position: 25px -45px, -30px -35px, 20px -50px, -25px -40px, 30px -30px, -20px -45px;
   }
 }
 
 @keyframes fairyTwinkle {
-  0% { opacity: 0.4; }
+  0% { opacity: 0.45; }
   100% { opacity: 0.95; }
 }
 
-/* Old-Money Cozy Outer Card */
+/* Outer Cozy Estate Card */
 #c {
   max-width: 620px;
   margin: 10px auto;
   padding: 10px;
   border-radius: 14px;
   border: 2px solid var(--marigold);
-  box-shadow: 0 0 24px var(--marigold-glow), 0 14px 45px rgba(0, 0, 0, 0.88);
-  background: linear-gradient(145deg, rgba(200, 85, 61, 0.24), rgba(88, 129, 87, 0.24));
+  box-shadow: 0 0 22px var(--marigold-glow), 0 14px 45px rgba(0, 0, 0, 0.88);
+  background: linear-gradient(145deg, rgba(88, 129, 87, 0.20), rgba(200, 85, 61, 0.22));
   position: relative;
   z-index: 1;
 }
 
-/* Inner Frosted Glass Panel */
+/* Inner Frosted Warm Panel */
 #p {
-  background: rgba(24, 20, 18, 0.85);
+  background: rgba(24, 19, 17, 0.84);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(247, 241, 229, 0.3);
+  border: 1px solid rgba(242, 165, 65, 0.38);
   border-radius: 8px;
   padding: 24px 20px;
   font-family: 'Plus Jakarta Sans', sans-serif;
