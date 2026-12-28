@@ -1,0 +1,118 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Plus+Jakarta+Sans:ital,wght@0,400;0,600;1,400&display=swap');
+
+:root {
+  --slate: #4A5D6E;
+  --parchment: #F5EFE6;
+  --sepia: #7F5539;
+  --amber: #D98A3C;
+  --amber-glow: rgba(217, 138, 60, 0.42);
+  --pure-white: #FFFFFF;
+}
+
+/* Fallback moody slate-to-sepia backdrop if no photo is loaded */
+html, body {
+  background: linear-gradient(145deg, #161e26 0%, #242f3a 50%, #1c1714 100%) !important;
+  background-attachment: fixed !important;
+}
+
+/* Rain-Washed Slate + Candlelight Amber emotional vignette */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(circle at top left, rgba(74, 93, 110, 0.32), transparent 55%),
+    radial-gradient(circle at bottom right, rgba(217, 138, 60, 0.22), transparent 55%),
+    radial-gradient(circle at center, rgba(127, 85, 57, 0.14), transparent 65%),
+    rgba(16, 20, 26, 0.68);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Falling Winter Ice Particles + Drifting Flower Petals */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  background-image:
+    /* Crisp Winter Ice Crystals */
+    radial-gradient(2px 2px at 35px 45px, #FFFFFF 95%, transparent),
+    radial-gradient(2.5px 2.5px at 140px 110px, #D8EEFF 95%, transparent),
+    radial-gradient(1.5px 1.5px at 260px 60px, #FFFFFF 95%, transparent),
+    radial-gradient(2.5px 2.5px at 330px 190px, #E6F4FF 95%, transparent),
+    /* Soft Drifting Flower Petals (oval parchment, blush-amber & rose-sepia) */
+    radial-gradient(5px 3px at 85px 170px, rgba(245, 239, 230, 0.85) 85%, transparent),
+    radial-gradient(6px 3.5px at 215px 240px, rgba(235, 195, 185, 0.80) 85%, transparent),
+    radial-gradient(5px 2.5px at 310px 95px, rgba(217, 138, 60, 0.65) 85%, transparent),
+    radial-gradient(6px 3px at 165px 320px, rgba(245, 239, 230, 0.78) 85%, transparent);
+  background-size: 380px 360px;
+  animation: iceAndPetals 18s linear infinite, softShimmer 4s ease-in-out infinite alternate;
+}
+
+@keyframes iceAndPetals {
+  0% {
+    background-position:
+      0px 0px, 0px 0px, 0px 0px, 0px 0px,
+      0px 0px, 0px 0px, 0px 0px, 0px 0px;
+  }
+  100% {
+    background-position:
+      35px 720px, -25px 720px, 45px 720px, -30px 720px,
+      110px 360px, -95px 360px, 85px 360px, -110px 360px;
+  }
+}
+
+@keyframes softShimmer {
+  0% { opacity: 0.65; }
+  100% { opacity: 1; }
+}
+
+/* Outer Screenplay Frame */
+#c {
+  max-width: 620px;
+  margin: 10px auto;
+  padding: 10px;
+  border-radius: 14px;
+  border: 2px solid var(--amber);
+  box-shadow: 0 0 24px var(--amber-glow), 0 14px 45px rgba(0, 0, 0, 0.88);
+  background: linear-gradient(145deg, rgba(74, 93, 110, 0.40), rgba(127, 85, 57, 0.32));
+  position: relative;
+  z-index: 1;
+}
+
+/* Inner Frosted Slate Panel */
+#p {
+  background: rgba(20, 25, 32, 0.85);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(245, 239, 230, 0.28);
+  border-radius: 8px;
+  padding: 24px 20px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  color: var(--pure-white);
+  line-height: 1.75;
+  font-size: 15px;
+}
+
+/* Pure White Story & Dialogue */
+#p p {
+  color: var(--pure-white);
+  margin: 0 0 14px 0;
+}
+
+#p p:last-child {
+  margin-bottom: 0;
+}
+
+#p em, #p i {
+  color: rgba(245, 239, 230, 0.92);
+  font-style: italic;
+}
+
+#p strong, #p b {
+  color: var(--pure-white);
+  font-weight: 600;
+  text-shadow: 0 0 8px rgba(217, 138, 60, 0.42);
+}
