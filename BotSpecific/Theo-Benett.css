@@ -1,0 +1,8 @@
+/* Full-page background using Theo's photo */
+body {
+  background-image: url('https://cdn.jsdelivr.net/gh/idk10-2007/Joyland-Themes@main/Images/theo-bg.jpg') !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-attachment: fixed !important;
+  background-repeat: no-repeat !important;
+}
