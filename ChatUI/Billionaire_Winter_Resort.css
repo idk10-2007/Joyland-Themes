@@ -9,13 +9,13 @@
   --pure-white: #FFFFFF;
 }
 
-/* Luxury Slate & Espresso Resort Backdrop (looks amazing even without a photo!) */
+/* Luxury Slate & Espresso Backdrop */
 html, body {
   background: linear-gradient(145deg, #1b2224 0%, #2C1E16 52%, #181c1e 100%) !important;
   background-attachment: fixed !important;
 }
 
-/* Warm Golden Resort Lighting (Breathing Glow) */
+/* Soft Static Color Tint (keeps text easy on the eyes) */
 body::before {
   content: "";
   position: fixed;
@@ -23,37 +23,38 @@ body::before {
   pointer-events: none;
   z-index: 0;
   background:
-    radial-gradient(circle at 18% 22%, rgba(255, 199, 105, 0.22) 0%, transparent 32%),
-    radial-gradient(circle at 82% 70%, rgba(184, 107, 67, 0.22) 0%, transparent 38%),
-    radial-gradient(circle at 60% 12%, rgba(243, 236, 225, 0.12) 0%, transparent 28%),
-    rgba(20, 17, 16, 0.45);
-  filter: blur(18px);
-  animation: resortBreath 9s ease-in-out infinite alternate;
+    radial-gradient(circle at 20% 20%, rgba(184, 107, 67, 0.16), transparent 55%),
+    radial-gradient(circle at 80% 80%, rgba(74, 87, 89, 0.22), transparent 55%),
+    rgba(20, 17, 16, 0.55);
 }
 
-@keyframes resortBreath {
-  0% { opacity: 0.72; transform: scale(1); }
-  100% { opacity: 1; transform: scale(1.04); }
+/* Slow, Delicate Falling Flower Petals */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  background-image:
+    /* Layer 1: Soft Cashmere & Blush-Copper Petals */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420' viewBox='0 0 420 420'%3E%3Cpath d='M80 60 C88 50, 96 62, 86 72 C78 78, 74 68, 80 60 Z' fill='%23F3ECE1' fill-opacity='0.7'/%3E%3Cpath d='M250 140 C260 132, 266 146, 255 154 C246 158, 243 146, 250 140 Z' fill='%23E8B4A2' fill-opacity='0.65'/%3E%3Cpath d='M150 280 C158 270, 168 282, 158 292 C148 296, 144 286, 150 280 Z' fill='%23F3ECE1' fill-opacity='0.6'/%3E%3Cpath d='M350 320 C360 310, 368 322, 358 332 C349 336, 344 326, 350 320 Z' fill='%23D99B82' fill-opacity='0.55'/%3E%3C/svg%3E"),
+    /* Layer 2: Smaller Drifting Ivory & Warm Rose Petals */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='480' viewBox='0 0 480 480'%3E%3Cpath d='M190 70 C197 62, 204 72, 196 80 C189 84, 185 76, 190 70 Z' fill='%23FFF8F0' fill-opacity='0.65'/%3E%3Cpath d='M60 220 C68 212, 74 222, 66 230 C59 234, 55 226, 60 220 Z' fill='%23E8B4A2' fill-opacity='0.55'/%3E%3Cpath d='M340 200 C348 192, 354 202, 346 210 C339 214, 335 206, 340 200 Z' fill='%23F3ECE1' fill-opacity='0.6'/%3E%3Cpath d='M230 390 C238 382, 244 392, 236 400 C229 404, 225 396, 230 390 Z' fill='%23D99B82' fill-opacity='0.5'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 420px 420px, 480px 480px;
+  animation: petalFall 28s linear infinite;
 }
 
-@keyframes champagneFall {
+@keyframes petalFall {
   0% {
-    background-position:
-      0px 0px, 0px 0px, 0px 0px, 0px 0px,
-      0px 0px, 0px 0px, 0px 0px,
-      0px 0px, 0px 0px, 0px 0px;
+    background-position: 0px 0px, 0px 0px;
+  }
+  50% {
+    background-position: 60px 210px, -45px 240px;
   }
   100% {
-    background-position:
-      60px 520px, 60px 520px, 60px 520px, 60px 520px,
-      -40px 260px, -40px 260px, -40px 260px,
-      30px -260px, -25px -260px, 20px -260px;
+    background-position: 0px 420px, 0px 480px;
   }
-}
-
-@keyframes goldTwinkle {
-  0% { opacity: 0.65; }
-  100% { opacity: 0.98; }
 }
 
 /* Outer Luxury Penthouse Frame */
