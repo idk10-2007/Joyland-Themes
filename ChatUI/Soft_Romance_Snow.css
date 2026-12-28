@@ -1,0 +1,124 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Plus+Jakarta+Sans:ital,wght@0,400;0,600;1,400&display=swap');
+
+:root {
+  --champagne: #F7E7CE;
+  --champagne-glow: rgba(247, 231, 206, 0.45);
+  --soft-coral: rgba(255, 77, 77, 0.14);
+  --soft-teal: rgba(0, 128, 128, 0.16);
+  --warm-cream: #FFFDD0;
+  --pure-white: #FFFFFF;
+}
+
+/* Full-screen dark tint so text never hurts the eyes */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at top right, var(--soft-coral), transparent 55%),
+              radial-gradient(circle at bottom left, var(--soft-teal), transparent 55%),
+              rgba(12, 10, 14, 0.68);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Falling New Year's Snow Animation */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  background-image:
+    radial-gradient(2px 2px at 20px 30px, rgba(255, 255, 255, 0.85), transparent),
+    radial-gradient(2.5px 2.5px at 90px 120px, rgba(255, 253, 208, 0.7), transparent),
+    radial-gradient(1.5px 1.5px at 160px 60px, rgba(255, 255, 255, 0.65), transparent),
+    radial-gradient(2px 2px at 230px 180px, rgba(255, 255, 255, 0.8), transparent),
+    radial-gradient(3px 3px at 310px 90px, rgba(247, 231, 206, 0.55), transparent);
+  background-size: 350px 350px;
+  animation: snowfall 14s linear infinite;
+}
+
+@keyframes snowfall {
+  0% {
+    background-position: 0px 0px, 0px 0px, 0px 0px, 0px 0px, 0px 0px;
+  }
+  100% {
+    background-position: 100px 700px, -80px 700px, 60px 700px, -40px 700px, 120px 700px;
+  }
+}
+
+/* Outer Greeting Card */
+#c {
+  max-width: 620px;
+  margin: 10px auto;
+  padding: 12px;
+  border-radius: 16px;
+  border: 2px solid var(--champagne);
+  box-shadow: 0 0 22px var(--champagne-glow), 0 12px 40px rgba(0, 0, 0, 0.85);
+  background: linear-gradient(135deg, rgba(255, 77, 77, 0.12), rgba(0, 128, 128, 0.12));
+  position: relative;
+  z-index: 1;
+}
+
+/* Inner Frosted Glass Panel */
+#p {
+  background: rgba(15, 13, 18, 0.82);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(247, 231, 206, 0.35);
+  border-radius: 10px;
+  padding: 24px 20px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  color: var(--pure-white);
+  line-height: 1.75;
+  font-size: 15px;
+}
+
+/* Title Header inside #p */
+#p .bot-title {
+  text-align: center;
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(247, 231, 206, 0.4);
+}
+
+#p .bot-subtitle {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--warm-cream);
+  text-shadow: 0 0 8px var(--champagne-glow);
+  margin-bottom: 4px;
+}
+
+#p .bot-name {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 32px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--pure-white);
+  text-shadow: 0 0 12px var(--champagne-glow);
+}
+
+/* Story Paragraphs & Dialogue (Pure White) */
+#p p {
+  color: var(--pure-white);
+  margin: 0 0 14px 0;
+}
+
+#p p:last-child {
+  margin-bottom: 0;
+}
+
+#p em, #p i {
+  color: rgba(255, 255, 255, 0.88);
+  font-style: italic;
+}
+
+#p strong, #p b {
+  color: var(--pure-white);
+  font-weight: 600;
+  text-shadow: 0 0 6px rgba(247, 231, 206, 0.3);
+}
