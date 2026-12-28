@@ -1,0 +1,27 @@
+/* Full-page background reusing Adrian's suit photo */
+html, body {
+  background-image: url('https://cdn.jsdelivr.net/gh/YOUR_USERNAME/Joyland-Themes@main/Images/adrian-bg.jpg') !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-attachment: fixed !important;
+  background-repeat: no-repeat !important;
+}
+
+/* Makes Joyland's chat area, bottom bar & wrappers see-through so the photo shows behind the textbox */
+#root, main, section, footer, form,
+[class*="chat"], [class*="Chat"],
+[class*="input"], [class*="Input"],
+[class*="bottom"], [class*="Bottom"] {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+/* Gives the actual typing box a sleek frosted glass look so your text stays readable */
+textarea, input[type="text"] {
+  background: rgba(24, 20, 18, 0.55) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  color: #FFFFFF !important;
+  border: 1px solid rgba(242, 165, 65, 0.45) !important;
+  border-radius: 12px !important;
+}
