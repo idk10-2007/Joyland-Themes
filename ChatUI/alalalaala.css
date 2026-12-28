@@ -1,0 +1,108 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Plus+Jakarta+Sans:ital,wght@0,400;0,600;1,400&display=swap');
+
+:root {
+  --slate-steel: #4A5759;
+  --espresso: #2C1E16;
+  --cashmere: #F3ECE1;
+  --copper: #B86B43;
+  --copper-glow: rgba(184, 107, 67, 0.42);
+  --pure-white: #FFFFFF;
+}
+
+/* Luxury Slate & Espresso Resort Backdrop (looks amazing even without a photo!) */
+html, body {
+  background: linear-gradient(145deg, #1b2224 0%, #2C1E16 52%, #181c1e 100%) !important;
+  background-attachment: fixed !important;
+}
+
+/* Warm Golden Resort Lighting (Breathing Glow) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(circle at 18% 22%, rgba(255, 199, 105, 0.22) 0%, transparent 32%),
+    radial-gradient(circle at 82% 70%, rgba(184, 107, 67, 0.22) 0%, transparent 38%),
+    radial-gradient(circle at 60% 12%, rgba(243, 236, 225, 0.12) 0%, transparent 28%),
+    rgba(20, 17, 16, 0.45);
+  filter: blur(18px);
+  animation: resortBreath 9s ease-in-out infinite alternate;
+}
+
+@keyframes resortBreath {
+  0% { opacity: 0.72; transform: scale(1); }
+  100% { opacity: 1; transform: scale(1.04); }
+}
+
+@keyframes champagneFall {
+  0% {
+    background-position:
+      0px 0px, 0px 0px, 0px 0px, 0px 0px,
+      0px 0px, 0px 0px, 0px 0px,
+      0px 0px, 0px 0px, 0px 0px;
+  }
+  100% {
+    background-position:
+      60px 520px, 60px 520px, 60px 520px, 60px 520px,
+      -40px 260px, -40px 260px, -40px 260px,
+      30px -260px, -25px -260px, 20px -260px;
+  }
+}
+
+@keyframes goldTwinkle {
+  0% { opacity: 0.65; }
+  100% { opacity: 0.98; }
+}
+
+/* Outer Luxury Penthouse Frame */
+#c {
+  max-width: 620px;
+  margin: 10px auto;
+  padding: 10px;
+  border-radius: 18px;
+  border: 1.5px solid var(--copper);
+  box-shadow:
+    0 0 28px var(--copper-glow),
+    0 14px 45px rgba(0, 0, 0, 0.85),
+    inset 0 0 40px rgba(243, 236, 225, 0.06);
+  background: linear-gradient(145deg, rgba(74, 87, 89, 0.35), rgba(44, 30, 22, 0.75));
+  position: relative;
+  z-index: 1;
+}
+
+/* Inner Frosted Espresso & Slate Panel */
+#p {
+  background: rgba(28, 22, 19, 0.84);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(243, 236, 225, 0.25);
+  border-radius: 12px;
+  padding: 24px 20px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  color: var(--pure-white);
+  line-height: 1.75;
+  font-size: 15px;
+}
+
+/* Pure White Story & Dialogue */
+#p p {
+  color: var(--pure-white);
+  margin: 0 0 14px 0;
+}
+
+#p p:last-child {
+  margin-bottom: 0;
+}
+
+#p em, #p i {
+  color: rgba(243, 236, 225, 0.92);
+  font-style: italic;
+}
+
+#p strong, #p b {
+  color: var(--pure-white);
+  font-weight: 600;
+  text-shadow: 0 0 8px rgba(184, 107, 67, 0.45);
+}
