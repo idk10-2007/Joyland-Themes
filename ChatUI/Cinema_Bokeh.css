@@ -1,0 +1,101 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500&family=Plus+Jakarta+Sans:ital,wght@0,400;0,600;1,400&display=swap');
+
+:root {
+  --studio-shadow: #1D222B;
+  --spotlight-amber: #F4A261;
+  --amber-glow: rgba(244, 162, 97, 0.42);
+  --scarlet-curtain: rgba(181, 23, 46, 0.25);
+  --linen-cream: #FAF6F0;
+  --pure-white: #FFFFFF;
+}
+
+/* Studio Shadow + warm spotlight & scarlet vignette over the suit photo */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at top right, rgba(244, 162, 97, 0.16), transparent 55%),
+              radial-gradient(circle at bottom left, var(--scarlet-curtain), transparent 55%),
+              rgba(29, 34, 43, 0.72);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Soft Cinematic City Bokeh Lights */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  background-image:
+    radial-gradient(28px 28px at 80px 110px, rgba(244, 162, 97, 0.22), transparent 70%),
+    radial-gradient(42px 42px at 260px 280px, rgba(250, 246, 240, 0.14), transparent 70%),
+    radial-gradient(34px 34px at 410px 140px, rgba(181, 23, 46, 0.20), transparent 70%),
+    radial-gradient(22px 22px at 170px 390px, rgba(244, 162, 97, 0.26), transparent 70%),
+    radial-gradient(50px 50px at 360px 420px, rgba(250, 246, 240, 0.10), transparent 70%);
+  background-size: 520px 520px;
+  animation: bokehDrift 22s linear infinite, bokehPulse 5s ease-in-out infinite alternate;
+}
+
+@keyframes bokehDrift {
+  0% {
+    background-position: 0px 0px, 0px 0px, 0px 0px, 0px 0px, 0px 0px;
+  }
+  100% {
+    background-position: 120px -520px, -90px -520px, 60px -520px, -110px -520px, 80px -520px;
+  }
+}
+
+@keyframes bokehPulse {
+  0% { opacity: 0.5; }
+  100% { opacity: 0.95; }
+}
+
+/* Outer Cinematic Frame */
+#c {
+  max-width: 620px;
+  margin: 10px auto;
+  padding: 10px;
+  border-radius: 14px;
+  border: 2px solid var(--spotlight-amber);
+  box-shadow: 0 0 24px var(--amber-glow), 0 14px 45px rgba(0, 0, 0, 0.88);
+  background: linear-gradient(145deg, rgba(29, 34, 43, 0.88), rgba(181, 23, 46, 0.22));
+  position: relative;
+  z-index: 1;
+}
+
+/* Inner Frosted Studio Panel */
+#p {
+  background: rgba(29, 34, 43, 0.85);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(244, 162, 97, 0.38);
+  border-radius: 8px;
+  padding: 24px 20px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  color: var(--pure-white);
+  line-height: 1.75;
+  font-size: 15px;
+}
+
+/* Pure White Story & Dialogue */
+#p p {
+  color: var(--pure-white);
+  margin: 0 0 14px 0;
+}
+
+#p p:last-child {
+  margin-bottom: 0;
+}
+
+#p em, #p i {
+  color: rgba(250, 246, 240, 0.92);
+  font-style: italic;
+}
+
+#p strong, #p b {
+  color: var(--pure-white);
+  font-weight: 600;
+  text-shadow: 0 0 8px rgba(244, 162, 97, 0.35);
+}
