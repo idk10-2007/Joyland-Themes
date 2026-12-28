@@ -1,0 +1,202 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Plus+Jakarta+Sans:ital,wght@0,400;0,600;1,400&display=swap');
+
+:root {
+  --slate: #4A5D6E;
+  --parchment: #F5EFE6;
+  --sepia: #7F5539;
+  --amber: #D98A3C;
+  --amber-glow: rgba(217, 138, 60, 0.38);
+  --pure-white: #FFFFFF;
+}
+
+/* Full-screen Rain-Washed Slate + Candlelight streetlamp vignette */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(circle at top right, rgba(217, 138, 60, 0.16), transparent 52%),
+    radial-gradient(circle at bottom left, rgba(127, 85, 57, 0.22), transparent 55%),
+    rgba(16, 22, 28, 0.74);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Main Cinematic Heartbreak Card */
+.cinematic-heartbreak {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  max-width: 620px;
+  width: 100%;
+  margin: 10px auto;
+  border-radius: 18px;
+  border: 1.5px solid rgba(217, 138, 60, 0.55);
+  background:
+    radial-gradient(ellipse at 75% 18%, rgba(217, 138, 60, 0.20), transparent 55%),
+    radial-gradient(ellipse at 15% 85%, rgba(74, 93, 110, 0.28), transparent 60%),
+    linear-gradient(145deg, #12181f, #1e2934 52%, #1a1512);
+  box-shadow:
+    0 0 32px rgba(217, 138, 60, 0.16),
+    0 14px 45px rgba(0, 0, 0, 0.88),
+    inset 0 0 55px rgba(245, 239, 230, 0.05);
+  z-index: 1;
+}
+
+.cinematic-heartbreak .effect {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* MIDNIGHT RAIN */
+.cinematic-heartbreak .rain {
+  z-index: 1;
+  opacity: 0.38;
+  background-image: repeating-linear-gradient(
+    108deg,
+    transparent 0px,
+    transparent 22px,
+    rgba(245, 239, 230, 0.22) 23px,
+    transparent 24px,
+    transparent 49px
+  );
+  background-size: 180px 300px;
+  animation: midnightRain 1.2s linear infinite;
+}
+
+.cinematic-heartbreak .rain-two {
+  opacity: 0.20;
+  background-size: 260px 420px;
+  animation-duration: 1.9s;
+}
+
+/* SHATTERED GLASS REFLECTIONS */
+.cinematic-heartbreak .glass {
+  z-index: 2;
+  background-image:
+    linear-gradient(135deg, transparent 45%, rgba(245, 239, 230, 0.22) 49%, transparent 53%),
+    linear-gradient(35deg, transparent 46%, rgba(217, 138, 60, 0.14) 50%, transparent 54%);
+  background-size: 190px 220px, 270px 310px;
+  opacity: 0.26;
+  clip-path: polygon(5% 12%, 28% 3%, 42% 30%, 78% 8%, 96% 42%, 75% 73%, 91% 94%, 35% 85%, 8% 98%, 18% 54%);
+  animation: glassDrift 14s ease-in-out infinite alternate;
+}
+
+/* OCCASIONAL FRACTURE OF LIGHT */
+.cinematic-heartbreak .fracture {
+  z-index: 3;
+  background: linear-gradient(
+    115deg,
+    transparent 40%,
+    rgba(245, 239, 230, 0.05) 47%,
+    rgba(217, 138, 60, 0.35) 50%,
+    rgba(245, 239, 230, 0.05) 53%,
+    transparent 60%
+  );
+  transform: translateX(-120%);
+  animation: fractureFlash 11s ease-in-out infinite;
+}
+
+/* FALLING SNOW / CRYSTAL SHIMMER */
+.cinematic-heartbreak .crystals {
+  z-index: 4;
+  background-image:
+    radial-gradient(2px 2px at 30px 40px, #F5EFE6 98%, transparent),
+    radial-gradient(3px 3px at 130px 180px, #FFFFFF 98%, transparent),
+    radial-gradient(2px 2px at 250px 90px, rgba(217, 138, 60, 0.85) 98%, transparent),
+    radial-gradient(2px 2px at 340px 240px, #F5EFE6 98%, transparent);
+  background-size: 380px 300px;
+  opacity: 0.65;
+  animation: crystalFall 24s linear infinite, crystalTwinkle 5s ease-in-out infinite alternate;
+}
+
+/* FROSTED EDGES */
+.cinematic-heartbreak .frost {
+  z-index: 5;
+  background:
+    radial-gradient(ellipse at top left, rgba(74, 93, 110, 0.25), transparent 45%),
+    radial-gradient(ellipse at bottom right, rgba(217, 138, 60, 0.16), transparent 48%);
+  box-shadow:
+    inset 0 0 35px rgba(245, 239, 230, 0.10),
+    inset 0 0 75px rgba(74, 93, 110, 0.12);
+  animation: frostBreath 9s ease-in-out infinite alternate;
+}
+
+/* STORY CONTENT (Pure White Text) */
+.cinematic-heartbreak .story-content {
+  position: relative;
+  z-index: 10;
+  margin: 18px;
+  padding: 24px 20px;
+  color: var(--pure-white);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 15px;
+  line-height: 1.78;
+  background: rgba(16, 21, 27, 0.80);
+  border: 1px solid rgba(245, 239, 230, 0.22);
+  border-radius: 12px;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.35);
+}
+
+.cinematic-heartbreak .story-content p {
+  color: var(--pure-white);
+  margin: 0 0 14px 0;
+}
+
+.cinematic-heartbreak .story-content p:last-child {
+  margin-bottom: 0;
+}
+
+.cinematic-heartbreak .story-content em,
+.cinematic-heartbreak .story-content i {
+  color: rgba(245, 239, 230, 0.92);
+  font-style: italic;
+}
+
+.cinematic-heartbreak .story-content strong,
+.cinematic-heartbreak .story-content b {
+  color: var(--pure-white);
+  font-weight: 600;
+  text-shadow: 0 0 8px var(--amber-glow);
+}
+
+/* KEYFRAMES */
+@keyframes midnightRain {
+  from { background-position: 0 0; }
+  to { background-position: -80px 300px; }
+}
+
+@keyframes glassDrift {
+  from { transform: translate(-8px, 5px) rotate(-2deg); opacity: 0.15; }
+  to { transform: translate(12px, -10px) rotate(2deg); opacity: 0.36; }
+}
+
+@keyframes fractureFlash {
+  0%, 65% { transform: translateX(-120%); opacity: 0; }
+  70% { opacity: 0.75; }
+  82%, 100% { transform: translateX(120%); opacity: 0; }
+}
+
+@keyframes crystalFall {
+  from { background-position: 0 0; }
+  to { background-position: 30px 300px; }
+}
+
+@keyframes crystalTwinkle {
+  from { opacity: 0.3; }
+  to { opacity: 0.75; }
+}
+
+@keyframes frostBreath {
+  from { opacity: 0.45; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cinematic-heartbreak .effect {
+    animation: none !important;
+  }
+}
