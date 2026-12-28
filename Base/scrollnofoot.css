@@ -1,0 +1,23 @@
+/* Sleek custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(10, 12, 16, 0.4);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(247, 231, 206, 0.35);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(247, 231, 206, 0.65);
+}
+
+/* Smooth scrolling */
+html, body {
+  scroll-behavior: smooth;
+}
