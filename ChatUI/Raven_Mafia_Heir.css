@@ -1,0 +1,107 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Plus+Jakarta+Sans:ital,wght@0,400;0,600;1,400&display=swap');
+
+:root {
+  --obsidian: #101114;
+  --crimson: #7A1118;
+  --crimson-glow: rgba(122, 17, 24, 0.55);
+  --antique-gold: #C5A059;
+  --gold-glow: rgba(197, 160, 89, 0.35);
+  --pure-white: #FFFFFF;
+}
+
+/* Fallback Obsidian & Deep Crimson backdrop if no photo is loaded */
+html, body {
+  background: linear-gradient(145deg, #0b0c0f 0%, #161014 52%, #090a0d 100%) !important;
+  background-attachment: fixed !important;
+}
+
+/* Dark Moscow Night + Crimson & Antique Gold Vignette */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(circle at top right, rgba(122, 17, 24, 0.28), transparent 55%),
+    radial-gradient(circle at bottom left, rgba(197, 160, 89, 0.14), transparent 50%),
+    rgba(12, 12, 15, 0.72);
+}
+
+/* Slow-Falling Glossy Black Raven Feathers (Spaced out so they stay delicate!) */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  background-image:
+    /* Layer 1: Medium Raven Feathers */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='440' height='440' viewBox='0 0 440 440'%3E%3Cg transform='translate(70,60) rotate(28)'%3E%3Cpath d='M12 0 C18 8, 17 22, 10 32 C6 24, 6 10, 12 0 Z' fill='%230b0c10' stroke='%2394a3b8' stroke-opacity='0.45' stroke-width='0.9'/%3E%3Cpath d='M12 2 L10 36' stroke='%23cbd5e1' stroke-opacity='0.5' stroke-width='0.7'/%3E%3C/g%3E%3Cg transform='translate(280,190) rotate(-32)'%3E%3Cpath d='M12 0 C18 8, 17 22, 10 32 C6 24, 6 10, 12 0 Z' fill='%230f1117' stroke='%2394a3b8' stroke-opacity='0.4' stroke-width='0.9'/%3E%3Cpath d='M12 2 L10 36' stroke='%23cbd5e1' stroke-opacity='0.45' stroke-width='0.7'/%3E%3C/g%3E%3Cg transform='translate(140,340) rotate(18)'%3E%3Cpath d='M12 0 C18 8, 17 22, 10 32 C6 24, 6 10, 12 0 Z' fill='%230b0c10' stroke='%2394a3b8' stroke-opacity='0.42' stroke-width='0.9'/%3E%3Cpath d='M12 2 L10 36' stroke='%23cbd5e1' stroke-opacity='0.45' stroke-width='0.7'/%3E%3C/g%3E%3C/svg%3E"),
+    /* Layer 2: Smaller Distant Raven Feathers */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='500' viewBox='0 0 500 500'%3E%3Cg transform='translate(210,80) rotate(-20) scale(0.75)'%3E%3Cpath d='M12 0 C18 8, 17 22, 10 32 C6 24, 6 10, 12 0 Z' fill='%23090a0e' stroke='%2394a3b8' stroke-opacity='0.38' stroke-width='1'/%3E%3Cpath d='M12 2 L10 36' stroke='%23cbd5e1' stroke-opacity='0.4' stroke-width='0.8'/%3E%3C/g%3E%3Cg transform='translate(390,300) rotate(40) scale(0.7)'%3E%3Cpath d='M12 0 C18 8, 17 22, 10 32 C6 24, 6 10, 12 0 Z' fill='%230b0c10' stroke='%2394a3b8' stroke-opacity='0.35' stroke-width='1'/%3E%3Cpath d='M12 2 L10 36' stroke='%23cbd5e1' stroke-opacity='0.38' stroke-width='0.8'/%3E%3C/g%3E%3Cg transform='translate(60,410) rotate(-42) scale(0.8)'%3E%3Cpath d='M12 0 C18 8, 17 22, 10 32 C6 24, 6 10, 12 0 Z' fill='%230d0f14' stroke='%2394a3b8' stroke-opacity='0.38' stroke-width='1'/%3E%3Cpath d='M12 2 L10 36' stroke='%23cbd5e1' stroke-opacity='0.4' stroke-width='0.8'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 440px 440px, 500px 500px;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.85));
+  animation: ravenFall 30s linear infinite;
+}
+
+@keyframes ravenFall {
+  0% {
+    background-position: 0px 0px, 0px 0px;
+  }
+  50% {
+    background-position: 65px 220px, -50px 250px;
+  }
+  100% {
+    background-position: 0px 440px, 0px 500px;
+  }
+}
+
+/* Outer Mafia Heir Card */
+#c {
+  max-width: 620px;
+  margin: 10px auto;
+  padding: 10px;
+  border-radius: 14px;
+  border: 1.5px solid var(--antique-gold);
+  box-shadow: 0 0 24px var(--crimson-glow), 0 0 14px var(--gold-glow), 0 16px 48px rgba(0, 0, 0, 0.92);
+  background: linear-gradient(145deg, rgba(16, 17, 20, 0.9), rgba(122, 17, 24, 0.34));
+  position: relative;
+  z-index: 1;
+}
+
+/* Inner Frosted Obsidian Panel */
+#p {
+  background: rgba(14, 15, 19, 0.86);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(197, 160, 89, 0.32);
+  border-radius: 8px;
+  padding: 24px 20px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  color: var(--pure-white);
+  line-height: 1.75;
+  font-size: 15px;
+}
+
+/* Pure White Story & Dialogue */
+#p p {
+  color: var(--pure-white);
+  margin: 0 0 14px 0;
+}
+
+#p p:last-child {
+  margin-bottom: 0;
+}
+
+#p em, #p i {
+  color: rgba(242, 242, 245, 0.90);
+  font-style: italic;
+}
+
+#p strong, #p b {
+  color: var(--pure-white);
+  font-weight: 600;
+  text-shadow: 0 0 8px rgba(197, 160, 89, 0.42);
+}
