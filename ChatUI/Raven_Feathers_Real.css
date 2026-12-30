@@ -1,0 +1,106 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Plus+Jakarta+Sans:ital,wght@0,400;0,600;1,400&display=swap');
+
+:root {
+  --obsidian: #101114;
+  --crimson: #7A1118;
+  --crimson-glow: rgba(122, 17, 24, 0.55);
+  --antique-gold: #C5A059;
+  --gold-glow: rgba(197, 160, 89, 0.38);
+  --pure-white: #FFFFFF;
+}
+
+/* Fallback smoky slate & crimson backdrop (light enough so black feathers pop!) */
+html, body {
+  background: linear-gradient(145deg, #1f2229 0%, #2a181d 52%, #181a20 100%) !important;
+  background-attachment: fixed !important;
+}
+
+/* Subtle Crimson & Antique Gold Atmospheric Vignette */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(circle at top right, rgba(122, 17, 24, 0.25), transparent 55%),
+    radial-gradient(circle at bottom left, rgba(197, 160, 89, 0.16), transparent 55%),
+    rgba(22, 20, 24, 0.45);
+}
+
+/* REAL Falling Raven Feathers Animation (Using your exact image!) */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  background-image: url('https://cdn.jsdelivr.net/gh/idk10-2007/Joyland-Themes@main/Images/raven-feathers.jpg');
+  background-repeat: repeat;
+  background-size: 460px auto;
+  /* Turns the light gray/white background completely transparent, leaving only the black feathers */
+  filter: contrast(1.45) brightness(1.14);
+  mix-blend-mode: multiply;
+  opacity: 0.85;
+  animation: realFeatherFall 26s linear infinite;
+}
+
+@keyframes realFeatherFall {
+  0% {
+    background-position: 0px 0px;
+  }
+  50% {
+    background-position: 55px 360px;
+  }
+  100% {
+    background-position: 0px 720px;
+  }
+}
+
+/* Outer Mafia Heir Card */
+#c {
+  max-width: 620px;
+  margin: 10px auto;
+  padding: 10px;
+  border-radius: 14px;
+  border: 1.5px solid var(--antique-gold);
+  box-shadow: 0 0 24px var(--crimson-glow), 0 0 14px var(--gold-glow), 0 16px 48px rgba(0, 0, 0, 0.9);
+  background: linear-gradient(145deg, rgba(16, 17, 20, 0.88), rgba(122, 17, 24, 0.34));
+  position: relative;
+  z-index: 1;
+}
+
+/* Inner Frosted Obsidian Panel */
+#p {
+  background: rgba(14, 15, 19, 0.85);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(197, 160, 89, 0.35);
+  border-radius: 8px;
+  padding: 24px 20px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  color: var(--pure-white);
+  line-height: 1.75;
+  font-size: 15px;
+}
+
+/* Pure White Story & Dialogue */
+#p p {
+  color: var(--pure-white);
+  margin: 0 0 14px 0;
+}
+
+#p p:last-child {
+  margin-bottom: 0;
+}
+
+#p em, #p i {
+  color: rgba(242, 242, 245, 0.92);
+  font-style: italic;
+}
+
+#p strong, #p b {
+  color: var(--pure-white);
+  font-weight: 600;
+  text-shadow: 0 0 8px rgba(197, 160, 89, 0.45);
+}
