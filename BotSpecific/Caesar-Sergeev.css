@@ -1,0 +1,13 @@
+/* Full-page background behind everything, including the chat & textbox */
+html, body {
+  background-image: url('https://cdn.jsdelivr.net/gh/idk10-2007/Joyland-Themes@main/Images/caesar-bg.jpg') !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-attachment: fixed !important;
+  background-repeat: no-repeat !important;
+}
+
+/* Keeps Joyland's wrapper transparent so the photo shows behind the textbox too */
+#root, main, .chat-container {
+  background: transparent !important;
+}
