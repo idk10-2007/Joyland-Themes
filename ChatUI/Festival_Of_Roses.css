@@ -1,0 +1,126 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500;1,600&family=Plus+Jakarta+Sans:ital,wght@0,400;0,600;1,400&display=swap');
+
+:root {
+  --royal-velvet: #140E12;
+  --stained-crimson: #8A1C2A;
+  --palace-gold: #D4A359;
+  --gold-glow: rgba(212, 163, 89, 0.40);
+  --rose-ivory: #FAF6F2;
+  --pure-white: #FFFFFF;
+}
+
+/* Fallback Royal Marble & Stained-Glass Backdrop */
+html, body {
+  background: linear-gradient(145deg, #170f14 0%, #241219 52%, #120d10 100%) !important;
+  background-attachment: fixed !important;
+}
+
+/* Stained-Glass Crimson & Sunlit Amber Palace Vignette */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(circle at top right, rgba(212, 163, 89, 0.22), transparent 55%),
+    radial-gradient(circle at bottom left, rgba(138, 28, 42, 0.30), transparent 55%),
+    rgba(16, 11, 14, 0.68);
+}
+
+/* Slow-Falling White Rose Petals + Golden Stained-Glass Dust Motes */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  background-image:
+    /* Layer 1: Delicate White Rose Petals */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='440' height='440' viewBox='0 0 440 440'%3E%3Cpath d='M75 65 C84 55, 93 66, 83 76 C75 81, 70 72, 75 65 Z' fill='%23FAF6F2' fill-opacity='0.78'/%3E%3Cpath d='M265 145 C274 136, 282 148, 272 157 C264 161, 260 151, 265 145 Z' fill='%23FFFFFF' fill-opacity='0.70'/%3E%3Cpath d='M145 305 C154 295, 163 307, 153 316 C145 320, 140 311, 145 305 Z' fill='%23FAF6F2' fill-opacity='0.65'/%3E%3Cpath d='M365 340 C373 331, 381 342, 372 351 C364 355, 360 346, 365 340 Z' fill='%23F3D8D8' fill-opacity='0.62'/%3E%3C/svg%3E"),
+    /* Layer 2: Distant Smaller White & Crimson Petals */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='480' viewBox='0 0 480 480'%3E%3Cpath d='M195 80 C202 72, 209 82, 201 90 C194 93, 190 86, 195 80 Z' fill='%23FAF6F2' fill-opacity='0.60'/%3E%3Cpath d='M65 235 C72 227, 79 237, 71 245 C64 248, 60 241, 65 235 Z' fill='%23C94A5A' fill-opacity='0.52'/%3E%3Cpath d='M355 215 C362 207, 369 217, 361 225 C354 228, 350 221, 355 215 Z' fill='%23FFFFFF' fill-opacity='0.58'/%3E%3Cpath d='M235 405 C242 397, 249 407, 241 415 C234 418, 230 411, 235 405 Z' fill='%23FAF6F2' fill-opacity='0.55'/%3E%3C/svg%3E"),
+    /* Layer 3: Sunlit Golden Palace Dust Motes */
+    radial-gradient(2px 2px at 50px 110px, rgba(212, 163, 89, 0.85), transparent),
+    radial-gradient(1.5px 1.5px at 210px 60px, rgba(250, 246, 242, 0.8), transparent),
+    radial-gradient(2.5px 2.5px at 320px 230px, rgba(212, 163, 89, 0.7), transparent),
+    radial-gradient(1.5px 1.5px at 130px 330px, rgba(250, 246, 242, 0.75), transparent);
+  background-repeat: repeat;
+  background-size: 440px 440px, 480px 480px, 380px 380px, 380px 380px, 380px 380px, 380px 380px;
+  animation: rosePetalDrift 28s linear infinite;
+}
+
+@keyframes rosePetalDrift {
+  0% {
+    background-position: 0px 0px, 0px 0px, 0px 0px, 0px 0px, 0px 0px, 0px 0px;
+  }
+  50% {
+    background-position: 60px 220px, -45px 240px, 20px -190px, -25px -190px, 30px -190px, -15px -190px;
+  }
+  100% {
+    background-position: 0px 440px, 0px 480px, 0px -380px, 0px -380px, 0px -380px, 0px -380px;
+  }
+}
+
+/* Outer Gilded Royal Frame */
+#c {
+  max-width: 620px;
+  margin: 10px auto;
+  padding: 10px;
+  border-radius: 14px;
+  border: 2px solid var(--palace-gold);
+  box-shadow: 0 0 24px var(--gold-glow), 0 16px 48px rgba(0, 0, 0, 0.9);
+  background: linear-gradient(145deg, rgba(20, 14, 18, 0.9), rgba(138, 28, 42, 0.34));
+  position: relative;
+  z-index: 1;
+}
+
+/* Inner Frosted Velvet Panel */
+#p {
+  background: rgba(18, 13, 16, 0.86);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(212, 163, 89, 0.36);
+  border-radius: 8px;
+  padding: 24px 20px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  color: var(--pure-white);
+  line-height: 1.75;
+  font-size: 15px;
+}
+
+/* Pure White Story & Dialogue */
+#p p {
+  color: var(--pure-white);
+  margin: 0 0 14px 0;
+}
+
+#p p:last-child {
+  margin-bottom: 0;
+}
+
+#p em, #p i {
+  color: rgba(250, 246, 242, 0.92);
+  font-style: italic;
+}
+
+#p strong, #p b {
+  color: var(--pure-white);
+  font-weight: 600;
+  text-shadow: 0 0 8px rgba(212, 163, 89, 0.42);
+}
+
+/* Special Royal Poetry Styling for Lucien's Verses */
+#p blockquote {
+  margin: 16px 12px;
+  padding: 12px 18px;
+  border-left: 2px solid var(--palace-gold);
+  background: rgba(212, 163, 89, 0.08);
+  border-radius: 0 8px 8px 0;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--rose-ivory);
+  text-shadow: 0 0 10px rgba(212, 163, 89, 0.25);
+}
